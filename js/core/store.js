@@ -141,6 +141,18 @@ export const store = {
     return true;
   },
 
+  // Pour passer à la boîte à jeux de la plateforme : chaque joueur reçoit une fois pour toutes un identifiant,
+  // pour que sa progression ne soit reprise qu'une seule fois là-bas.
+  exportForPlatform() {
+    for (const p of data.profiles) p.transferId ||= crypto.randomUUID?.() || "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+    save();
+    return {
+      profiles: data.profiles.map(p => ({
+        transferId: p.transferId, name: p.name, avatar: p.avatar, coins: p.coins || 0, stickers: p.stickers || {}, results: data.results[p.id] || {}
+      }))
+    };
+  },
+
   bestStars(gameId) {
     return Math.max(0, ...data.profiles.map(p => this.result(p.id, gameId).stars));
   }
