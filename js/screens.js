@@ -17,6 +17,9 @@ function topBar(title, backLabel = "Retour") {
   return `<header class="bar">${iconButton("retour", backLabel, "back")}<h2>${title}</h2><span class="bar-space"></span></header>`;
 }
 
+// La boîte à jeux sur la plateforme (comptes, famille, sauvegarde en ligne).
+const PLATFORM_URL = "https://pro.212.80.192.167.sslip.io/jeux/";
+
 /* ---------- Accueil ---------- */
 
 export function home(app) {
@@ -56,8 +59,19 @@ function openSettings(app) {
     <label class="toggle"><span>${icon("personnes")} Voix qui lit les règles</span><input type="checkbox" data-setting="voice"></label>
     <h4>Joueurs</h4>
     <div class="people-list"></div>
+    ${store.profiles.length ? `<h4>Nouvelle boîte à jeux</h4>
+    <p class="hint">La boîte à jeux arrive sur la plateforme : les joueurs de ta famille, sauvegardés en ligne et sur tous tes appareils.</p>
+    <button class="btn wide to-platform">${icon("lecture")} Transférer ma progression</button>` : ""}
     <button class="btn wide close-settings">Fermer</button>
   </div>`);
+  // Ouvre la boîte à jeux de la plateforme avec les joueurs de cet appareil dans l'adresse (rien n'est envoyé ailleurs).
+  content.querySelector(".to-platform")?.addEventListener("click", () => {
+    const json = new TextEncoder().encode(JSON.stringify(store.exportForPlatform()));
+    let binary = "";
+    json.forEach(b => { binary += String.fromCharCode(b); });
+    const code = btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    location.href = PLATFORM_URL + "#transfert=" + code;
+  });
   const list = content.querySelector(".people-list");
   // Liste des joueurs, avec une poubelle ; la suppression demande une confirmation.
   function renderPeople(asking = null) {

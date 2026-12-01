@@ -12,7 +12,9 @@ Ce fichier sert à reprendre le travail dans une nouvelle conversation sans tout
 - Tout en français, vocabulaire simple, sans jargon.
 - Le README décrit l'organisation du code et l'interface d'un jeu (`mount`, `levels`, `finish`).
 
-## État actuel (version 0.36.0, fin novembre 2026)
+## État actuel (version 0.37.0, début décembre 2026)
+
+**Plateforme (01/12/2026)** : la boîte à jeux est reprise dans la plateforme de Thomas (dépôt `Anlito/plateforme`, dossier `static/jeux/`, adresse https://pro.212.80.192.167.sslip.io/jeux/) avec les joueurs de « Ma famille » et la sauvegarde en ligne. Les changements de jeux se font désormais là-bas. Ici, les Réglages ont un bouton « Transférer ma progression » qui ouvre la plateforme avec `#transfert=…` (constante `PLATFORM_URL` de `js/screens.js`, à changer quand la plateforme aura son nom de domaine).
 
 17 jeux en ligne :
 
